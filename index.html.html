@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iron Pulse Delhi | Premium Fitness Gym</title>
+    <style>
+        /* Global Reset & Theme Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+        :root {
+            --bg-dark: #121212;
+            --bg-card: #1c1c1e;
+            --neon-green: #ccff00;
+            --text-white: #ffffff;
+            --text-gray: #a1a1a6;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: rgba(18, 18, 18, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #2c2c2e;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+        .logo span {
+            color: var(--neon-green);
+        }
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+        .nav-links a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .nav-links a:hover {
+            color: var(--neon-green);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80&w=1920') no-repeat center center/cover;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+        .hero h1 span {
+            color: var(--neon-green);
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+        .btn {
+            background-color: var(--neon-green);
+            color: #000;
+            padding: 15px 35px;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s transform ease, 0.3s background-color ease;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+            background-color: #b8e600;
+        }
+
+        /* Generic Section Layout */
+        section {
+            padding: 100px 8%;
+            text-align: center;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .section-title span {
+            color: var(--neon-green);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        /* Cards Style */
+        .card {
+            background-color: var(--bg-card);
+            padding: 40px 30px;
+            border-radius: 8px;
+            border: 1px solid #2c2c2e;
+            transition: 0.3s;
+        }
+        .card:hover {
+            border-color: var(--neon-green);
+            transform: translateY(-5px);
+        }
+
+        /* Features Specifics */
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--neon-green);
+        }
+        .card p {
+            color: var(--text-gray);
+        }
+
+        /* Trainer Section Specifics */
+        .trainer-img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            filter: grayscale(40%);
+            transition: 0.3s;
+        }
+        .card:hover .trainer-img {
+            filter: grayscale(0%);
+        }
+        .trainer-role {
+            color: var(--neon-green);
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* Pricing Section Specifics */
+        .pricing-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+        .pricing-card.popular {
+            border-color: var(--neon-green);
+        }
+        .badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background-color: var(--neon-green);
+            color: #000;
+            padding: 5px 15px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+        .price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 20px 0;
+            color: var(--text-white);
+        }
+        .price span {
+            font-size: 1rem;
+            color: var(--text-gray);
+        }
+        .plan-features {
+            list-style: none;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+        .plan-features li {
+            margin-bottom: 12px;
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+        .plan-features li::before {
+            content: "✓ ";
+            color: var(--neon-green);
+            margin-right: 8px;
+            font-weight: bold;
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--text-white);
+            border: 2px solid #2c2c2e;
+            padding: 12px;
+            border-radius: 5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+        .btn-outline:hover {
+            border-color: var(--neon-green);
+            color: var(--neon-green);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0a0a0a;
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-gray);
+            border-top: 1px solid #2c2c2e;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.3rem; }
+            .nav-links { display: none; }
+            section { padding: 60px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navbar -->
+    <nav>
+        <div class="logo">IRON<span>PULSE</span></div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#why-us">Why Us</a></li>
+            <li><a href="#trainers">Trainers</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Content -->
+    <section class="hero" id="home">
+        <h1>DELHI'S ULTIMATE <br><span>FITNESS POWERHOUSE</span></h1>
+        <p>State-of-the-art equipment. Elite coaches. An unbeatable community. Stop wishing. Start dominating.</p>
+        <button class="btn">Book a Free Trial Session</button>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why-us">
+        <h2 class="section-title">Why <span>Iron Pulse</span>?</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>24/7 Access</h3>
+                <p>Fit your workout into Delhi's fast-paced life. Train whenever inspiration or grit strikes.</p>
+            </div>
+            <div class="card">
+                <h3>Elite Equipment</h3>
+                <p>Top-tier Olympic strength stations, isolated hammer strength machines, and sprawling cardio zones.</p>
+            </div>
+            <div class="card">
+                <h3>Luxury Perks</h3>
+                <p>Premium locker zones, post-workout steam rooms, and an in-house organic juice bar.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gym Trainers Section -->
+    <section id="trainers" style="background-color: #0a0a0a;">
+        <h2 class="section-title">Meet Your <span>Coaches</span></h2>
+        <div class="grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&q=80&w=600" alt="Vikram Singh" class="trainer-img">
+                <span class="trainer-role">Bodybuilding & Strength</span>
+                <h3>Vikram "The Beast" Singh</h3>
+                <p>10+ years coaching elite athletes. Specializes in heavy compounding, powerlifting, and contest prep.</p>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&q=80&w=600" alt="Ananya Sharma" class="trainer-img">
+                <span class="trainer-role">Functional & Calisthenics</span>
+                <h3>Ananya Sharma</h3>
+                <p>Former national gymnast turned calisthenics expert. Focused on mobility, agility, and core definition.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing">
+        <h2 class="section-title">Choose Your <span>Plan</span></h2>
+        <div class="grid">
+            <!-- Plan 1 -->
+            <div class="card pricing-card">
+                <div>
+                    <h3>PULSE LITE</h3>
+                    <div class="price">₹2,999<span>/mo</span></div>
+                    <ul class="plan-features">
+                        <li>Access to Gym Floor</li>
+                        <li>Standard Locker Access</li>
+                        <li>General Trainer Assistance</li>
+                    </ul>
+                </div>
+                <button class="btn-outline">Select Plan</button>
+            </div>
+            <!-- Plan 2 (Popular) -->
+            <div class="card pricing-card popular">
+                <div class="badge">Most Popular</div>
+                <div>
+                    <h3>PULSE PRO</h3>
+                    <div class="price">₹4,999<span>/mo</span></div>
+                    <ul class="plan-features">
+                        <li>All Lite Access Perks</li>
+                        <li>Unlimited HIIT & Yoga Classes</li>
+                        <li>Custom Nutrition Roadmap</li>
+                        <li>Steam Room Access</li>
+                    </ul>
+                </div>
+                <button class="btn">Select Plan</button>
+            </div>
+            <!-- Plan 3 -->
+            <div class="card pricing-card">
+                <div>
+                    <h3>ELITE VIP</h3>
+                    <div class="price">₹9,999<span>/mo</span></div>
+                    <ul class="plan-features">
+                        <li>All Pro Access Perks</li>
+                        <li>Dedicated 1-on-1 Personal Trainer</li>
+                        <li>Weekly Body Composition Audits</li>
+                        <li>Complimentary Juice Bar Drinks</li>
+                    </ul>
+                </div>
+                <button class="btn-outline">Select Plan</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Iron Pulse Delhi. All Rights Reserved. Built for Champions.</p>
+    </footer>
+
+</body>
+</html>
